@@ -5,12 +5,12 @@
 #include "stack.h"
 
 Stack* initializeStack() {
-    Stack *stack = (Stack *)malloc(sizeof(Stack));
+    Stack *stack = (Stack*)malloc(sizeof(Stack));
     if (!stack) {
         write(2, "Memory allocation failed\n", 25);
         return NULL;
     }
-    stack->elements = (int *)malloc(INITIAL_STACK_SIZE * sizeof(int));
+    stack->elements = (char*)malloc(INITIAL_STACK_SIZE * sizeof(char));
     if (!stack->elements) {
         write(2, "Memory allocation failed\n", 25);
         free(stack);
@@ -29,12 +29,16 @@ void push_to_stack(Stack *stack, int value) {
     stack->elements[++(stack->top_index)] = value;
 }
 
-int pop_from_stack(Stack *stack) {
+char pop_from_stack(Stack *stack) {
     if (stack->top_index == -1) {
         write(2, "Stack underflow\n", 16);
         return -1;
     }
     return stack->elements[(stack->top_index)--];
+}
+
+char inspect_top_element(Stack* stack) {
+    return stack->elements[stack->top_index];
 }
 
 int is_stack_empty(Stack *stack) {
