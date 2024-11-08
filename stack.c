@@ -4,7 +4,7 @@
 
 #include "stack.h"
 
-Stack* initializeStack() {
+Stack* initialize_stack() {
     Stack *stack = (Stack*)malloc(sizeof(Stack));
     if (!stack) {
         write(2, "Memory allocation failed\n", 25);

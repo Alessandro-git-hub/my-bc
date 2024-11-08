@@ -9,7 +9,7 @@ typedef struct {
     int capacity;
 } Stack;
 
-Stack* initializeStack();
+Stack* initialize_stack();
 int is_stack_empty(Stack *stack);
 char inspect_top_element(Stack* stack);
 char pop_from_stack(Stack *stack);

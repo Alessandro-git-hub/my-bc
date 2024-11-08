@@ -4,5 +4,6 @@
 int get_string_length(char *string);
 int is_digit(int c);
 int is_operator(char c);
+int string_to_int(char* string);
 
 #endif

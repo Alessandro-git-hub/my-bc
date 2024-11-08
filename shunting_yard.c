@@ -59,7 +59,7 @@ void append_number_to_postfix(const char* infix, int* infix_index, char* postfix
 }
 
 void convert_infix_to_postfix(char* infix, char* postfix) {
-    Stack* operators = initializeStack();
+    Stack* operators = initialize_stack();
     int postfix_index = 0;
 
     for (int i = 0; i < get_string_length(infix); i++) {
