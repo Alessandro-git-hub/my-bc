@@ -10,7 +10,7 @@ int main(int argc, char* argv[]) {
     char postfix[100];
 
     if (argc < 2) {
-        write(2, "parse error\n", 12);
+        write(2, "input error\n", 12);
         return 1;
     }
 
@@ -23,7 +23,6 @@ int main(int argc, char* argv[]) {
 
     int result = calculate_postfix(postfix);
     if (result == ERROR_CODE) {
-        write(2, "parse error\n", 12);
         return 1;
     }
 

@@ -74,6 +74,11 @@ void convert_infix_to_postfix(char* infix, char* postfix) {
         }
 
         else if (is_operator(current)) {
+            if (i == 0 || infix[i - 1] == '(' || is_operator(infix[i - 1])) {
+                postfix[postfix_index++] = '0';
+                postfix[postfix_index++] = ' ';
+            }
+            
             handle_operator(operators, postfix, &postfix_index, current);
         }
     }

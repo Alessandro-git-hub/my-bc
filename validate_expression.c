@@ -40,10 +40,16 @@ int validate_operator(const char *expression) {
             }
         }
 
+        if (current == ')') {
+            if (last_non_space_char == '(' || is_operator(last_non_space_char)) {
+                return 0; 
+            }
+        }
+
         last_non_space_char = current;
     }
 
-    return !(is_operator(last_non_space_char));
+    return !(is_operator(last_non_space_char) || last_non_space_char == '(');
 }
 
 
