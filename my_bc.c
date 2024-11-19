@@ -3,17 +3,19 @@
 #include <unistd.h>
 #include "shunting_yard.h"
 #include "reverse_polish_notation.h"
+#include "validate_expression.h"
 #include "utils.h"
 
 int main(int argc, char* argv[]) {
     char postfix[100];
 
     if (argc < 2) {
-        write(2, "parse error", 11);
+        write(2, "parse error\n", 12);
         return 1;
     }
 
     if (!is_valid_expression(argv[1])) {
+        write(2, "parse error\n", 12);
         return 1;
     }
 
@@ -21,9 +23,10 @@ int main(int argc, char* argv[]) {
 
     int result = calculate_postfix(postfix);
     if (result == ERROR_CODE) {
+        write(2, "parse error\n", 12);
         return 1;
     }
 
     printf("%d\n", result);
-    return 1;
+    return 0;
 }

@@ -23,7 +23,7 @@ Stack* initialize_stack() {
 
 void push_to_stack(Stack *stack, int value) {
     if (stack->top_index == stack->capacity - 1) {
-        write(2, "parse error\n", 12);
+        write(2, "stack overflow\n", 15);
         return;
     }
     stack->elements[++(stack->top_index)] = value;
@@ -31,7 +31,7 @@ void push_to_stack(Stack *stack, int value) {
 
 char pop_from_stack(Stack *stack) {
     if (stack->top_index == -1) {
-        write(2, "parse error\n", 12);
+        write(2, "stack underflow\n", 16);
         return -1;
     }
     return stack->elements[(stack->top_index)--];

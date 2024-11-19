@@ -1,10 +1,6 @@
 #include "stack.h"
 #include "utils.h"
 
-#define PRIORITY_ONE 1
-#define PRIORITY_TWO 2
-#define NO_PRIORITY -1
-
 int define_operator_priority(char operator) {
     if (operator == '+' || operator == '-') {
         return PRIORITY_ONE;

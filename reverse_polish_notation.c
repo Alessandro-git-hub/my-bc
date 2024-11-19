@@ -3,7 +3,6 @@
 
 #include "stack.h"
 #include "utils.h"
-#include "reverse_polish_notation.h"
 
 void push_number_to_stack(Stack* stack, char* buffer, int* buffer_index) {
     buffer[*buffer_index] = '\0';
