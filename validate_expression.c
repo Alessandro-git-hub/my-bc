@@ -1,4 +1,5 @@
 #include "utils.h"
+#include <stdio.h>
 
 int validate_parentheses(char *expression) {
     int stack_index = 0;
@@ -34,10 +35,16 @@ int validate_operator(const char *expression) {
 
         if (is_operator(current)) {
             if (last_non_space_char == '\0' || is_operator(last_non_space_char) || last_non_space_char == '(') {
-                if (current != '+' && current != '-') {
-                    return 0;
+                if ((current == '+' && (last_non_space_char == '+' || last_non_space_char == '-')) || (current == '-' && last_non_space_char == '-' )) {
+                   return 0;
                 }
+
+                if (current != '+' && current != '-') {
+                return 0;
             }
+        }
+
+            
         }
 
         if (current == ')') {
